@@ -10,15 +10,28 @@ dist/
 .venv/
 venv/
 
-# Data and secrets
+# Data and secrets (root-level only)
 .env
-data/
+/data/
 *.db
 *.sqlite
 *.parquet
 *.pkl
 *.json
 notebooks/*.png
+# Keep bundled fund NAV workbooks and backtest summaries for reproducibility
+!notebooks/data/
+!notebooks/data/*.xlsx
+!notebooks/data/*.csv
+!/data/
+/data/*
+!/data/backtest/
+!/data/backtest/unit_price_backtest_summary.json
+
+# Caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
 # IDE
 .vscode/

@@ -1,0 +1,399 @@
+{
+  "generated_at": "2026-08-10T04:55:03.565042",
+  "nav_file": "notebooks/data/first_sentier_unit_prices.xlsx",
+  "total_evaluated": 1579,
+  "nav_dates": 240,
+  "by_horizon": {
+    "horizon_1d": {
+      "total": 239,
+      "overall_accuracy": 0.9916,
+      "bullish_signals": 130,
+      "bullish_hit_rate": 0.9846,
+      "bullish_avg_return_pct": 0.5226,
+      "bearish_signals": 109,
+      "bearish_hit_rate": 1.0,
+      "bearish_avg_return_pct": -0.5572,
+      "buy_and_hold_avg_return_pct": 0.0301,
+      "ci_coverage_80": 0.9289,
+      "avg_ci_width_pct": 0.9139
+    },
+    "horizon_2d": {
+      "total": 238,
+      "overall_accuracy": 0.9916,
+      "bullish_signals": 141,
+      "bullish_hit_rate": 0.9858,
+      "bullish_avg_return_pct": 0.6931,
+      "bearish_signals": 97,
+      "bearish_hit_rate": 1.0,
+      "bearish_avg_return_pct": -0.8503,
+      "buy_and_hold_avg_return_pct": 0.064,
+      "ci_coverage_80": 0.895,
+      "avg_ci_width_pct": 1.4022
+    },
+    "horizon_3d": {
+      "total": 237,
+      "overall_accuracy": 0.9958,
+      "bullish_signals": 131,
+      "bullish_hit_rate": 0.9924,
+      "bullish_avg_return_pct": 0.8984,
+      "bearish_signals": 106,
+      "bearish_hit_rate": 1.0,
+      "bearish_avg_return_pct": -0.9098,
+      "buy_and_hold_avg_return_pct": 0.0897,
+      "ci_coverage_80": 0.8819,
+      "avg_ci_width_pct": 1.5594
+    },
+    "horizon_5d": {
+      "total": 235,
+      "overall_accuracy": 0.9957,
+      "bullish_signals": 131,
+      "bullish_hit_rate": 0.9924,
+      "bullish_avg_return_pct": 1.1909,
+      "bearish_signals": 104,
+      "bearish_hit_rate": 1.0,
+      "bearish_avg_return_pct": -1.199,
+      "buy_and_hold_avg_return_pct": 0.1332,
+      "ci_coverage_80": 0.8979,
+      "avg_ci_width_pct": 2.0642
+    },
+    "horizon_10d": {
+      "total": 230,
+      "overall_accuracy": 1.0,
+      "bullish_signals": 128,
+      "bullish_hit_rate": 1.0,
+      "bullish_avg_return_pct": 1.5808,
+      "bearish_signals": 102,
+      "bearish_hit_rate": 1.0,
+      "bearish_avg_return_pct": -1.4358,
+      "buy_and_hold_avg_return_pct": 0.243,
+      "ci_coverage_80": 0.9043,
+      "avg_ci_width_pct": 2.4347
+    },
+    "horizon_20d": {
+      "total": 220,
+      "overall_accuracy": 1.0,
+      "bullish_signals": 137,
+      "bullish_hit_rate": 1.0,
+      "bullish_avg_return_pct": 2.1875,
+      "bearish_signals": 83,
+      "bearish_hit_rate": 1.0,
+      "bearish_avg_return_pct": -2.1127,
+      "buy_and_hold_avg_return_pct": 0.5651,
+      "ci_coverage_80": 0.9091,
+      "avg_ci_width_pct": 2.9091
+    },
+    "horizon_60d": {
+      "total": 180,
+      "overall_accuracy": 1.0,
+      "bullish_signals": 136,
+      "bullish_hit_rate": 1.0,
+      "bullish_avg_return_pct": 3.2574,
+      "bearish_signals": 44,
+      "bearish_hit_rate": 1.0,
+      "bearish_avg_return_pct": -2.2457,
+      "buy_and_hold_avg_return_pct": 1.9122,
+      "ci_coverage_80": 0.9222,
+      "avg_ci_width_pct": 2.782
+    }
+  },
+  "top_features_per_horizon": {
+    "horizon_1d": [
+      {
+        "horizon": 1,
+        "feature": "vix_change_pct",
+        "importance": 0.04025
+      },
+      {
+        "horizon": 1,
+        "feature": "us_tech_change_pct",
+        "importance": 0.04001
+      },
+      {
+        "horizon": 1,
+        "feature": "us_tech_2d_change_pct",
+        "importance": 0.03639
+      },
+      {
+        "horizon": 1,
+        "feature": "semis_vs_nasdaq",
+        "importance": 0.03278
+      },
+      {
+        "horizon": 1,
+        "feature": "nvda_change_pct",
+        "importance": 0.03266
+      },
+      {
+        "horizon": 1,
+        "feature": "japan_tech_change_pct",
+        "importance": 0.03145
+      },
+      {
+        "horizon": 1,
+        "feature": "vix_mean_reversion_velocity",
+        "importance": 0.02916
+      },
+      {
+        "horizon": 1,
+        "feature": "amd_change_pct",
+        "importance": 0.0282
+      }
+    ],
+    "horizon_2d": [
+      {
+        "horizon": 2,
+        "feature": "semis_3d_lag_nasdaq",
+        "importance": 0.03354
+      },
+      {
+        "horizon": 2,
+        "feature": "real_yield_1d_change_pct",
+        "importance": 0.03144
+      },
+      {
+        "horizon": 2,
+        "feature": "cesi_us",
+        "importance": 0.03144
+      },
+      {
+        "horizon": 2,
+        "feature": "us_tech_change_pct",
+        "importance": 0.03124
+      },
+      {
+        "horizon": 2,
+        "feature": "us_tech_overnight_change_pct",
+        "importance": 0.03124
+      },
+      {
+        "horizon": 2,
+        "feature": "semis_vs_nasdaq",
+        "importance": 0.02983
+      },
+      {
+        "horizon": 2,
+        "feature": "dxy_change_pct",
+        "importance": 0.02897
+      },
+      {
+        "horizon": 2,
+        "feature": "samsung_change_pct",
+        "importance": 0.02865
+      }
+    ],
+    "horizon_3d": [
+      {
+        "horizon": 3,
+        "feature": "dxy_change_pct",
+        "importance": 0.03254
+      },
+      {
+        "horizon": 3,
+        "feature": "semis_vs_nasdaq",
+        "importance": 0.03078
+      },
+      {
+        "horizon": 3,
+        "feature": "us_tech_change_pct",
+        "importance": 0.03071
+      },
+      {
+        "horizon": 3,
+        "feature": "us_tech_overnight_change_pct",
+        "importance": 0.03071
+      },
+      {
+        "horizon": 3,
+        "feature": "samsung_change_pct",
+        "importance": 0.02957
+      },
+      {
+        "horizon": 3,
+        "feature": "semis_3d_lag_nasdaq",
+        "importance": 0.02884
+      },
+      {
+        "horizon": 3,
+        "feature": "nvda_change_pct",
+        "importance": 0.02818
+      },
+      {
+        "horizon": 3,
+        "feature": "tsm_change_pct",
+        "importance": 0.02818
+      }
+    ],
+    "horizon_5d": [
+      {
+        "horizon": 5,
+        "feature": "fund_60d_return_pct",
+        "importance": 0.03792
+      },
+      {
+        "horizon": 5,
+        "feature": "us_10y_change_pct",
+        "importance": 0.03541
+      },
+      {
+        "horizon": 5,
+        "feature": "samsung_change_pct",
+        "importance": 0.0347
+      },
+      {
+        "horizon": 5,
+        "feature": "semis_vs_nasdaq",
+        "importance": 0.03442
+      },
+      {
+        "horizon": 5,
+        "feature": "us_tech_change_pct",
+        "importance": 0.03355
+      },
+      {
+        "horizon": 5,
+        "feature": "us_tech_overnight_change_pct",
+        "importance": 0.03355
+      },
+      {
+        "horizon": 5,
+        "feature": "dxy_change_pct",
+        "importance": 0.03015
+      },
+      {
+        "horizon": 5,
+        "feature": "real_yield_1d_change_pct",
+        "importance": 0.02944
+      }
+    ],
+    "horizon_10d": [
+      {
+        "horizon": 10,
+        "feature": "fund_60d_return_pct",
+        "importance": 0.0882
+      },
+      {
+        "horizon": 10,
+        "feature": "smh_rsi_14",
+        "importance": 0.03885
+      },
+      {
+        "horizon": 10,
+        "feature": "fund_5d_return_pct",
+        "importance": 0.02908
+      },
+      {
+        "horizon": 10,
+        "feature": "cesi_us_momentum_1m",
+        "importance": 0.02806
+      },
+      {
+        "horizon": 10,
+        "feature": "high_volatility_regime",
+        "importance": 0.02731
+      },
+      {
+        "horizon": 10,
+        "feature": "fund_3d_return_pct",
+        "importance": 0.02683
+      },
+      {
+        "horizon": 10,
+        "feature": "nvda_rsi_14",
+        "importance": 0.02517
+      },
+      {
+        "horizon": 10,
+        "feature": "vix_mean_reversion_velocity",
+        "importance": 0.0228
+      }
+    ],
+    "horizon_20d": [
+      {
+        "horizon": 20,
+        "feature": "fund_60d_return_pct",
+        "importance": 0.07483
+      },
+      {
+        "horizon": 20,
+        "feature": "days_since_last_vix_spike",
+        "importance": 0.04644
+      },
+      {
+        "horizon": 20,
+        "feature": "high_volatility_regime",
+        "importance": 0.03961
+      },
+      {
+        "horizon": 20,
+        "feature": "smh_rsi_14",
+        "importance": 0.03742
+      },
+      {
+        "horizon": 20,
+        "feature": "fund_20d_return_pct",
+        "importance": 0.02676
+      },
+      {
+        "horizon": 20,
+        "feature": "semis_vs_nasdaq",
+        "importance": 0.02612
+      },
+      {
+        "horizon": 20,
+        "feature": "cesi_us_momentum_1m",
+        "importance": 0.02372
+      },
+      {
+        "horizon": 20,
+        "feature": "nvda_change_pct",
+        "importance": 0.02306
+      }
+    ],
+    "horizon_60d": [
+      {
+        "horizon": 60,
+        "feature": "smh_rsi_14",
+        "importance": 0.04554
+      },
+      {
+        "horizon": 60,
+        "feature": "fund_60d_return_pct",
+        "importance": 0.04127
+      },
+      {
+        "horizon": 60,
+        "feature": "days_since_last_vix_spike",
+        "importance": 0.03753
+      },
+      {
+        "horizon": 60,
+        "feature": "vix9d",
+        "importance": 0.03541
+      },
+      {
+        "horizon": 60,
+        "feature": "vix_60d_ma_distance_pct",
+        "importance": 0.0348
+      },
+      {
+        "horizon": 60,
+        "feature": "vix_zscore_60d",
+        "importance": 0.03296
+      },
+      {
+        "horizon": 60,
+        "feature": "vix_level",
+        "importance": 0.03266
+      },
+      {
+        "horizon": 60,
+        "feature": "vix_vix3m_spread",
+        "importance": 0.03223
+      }
+    ]
+  },
+  "holding_context": {
+    "current_nav": 1.6352,
+    "nav_12m_return_pct": 6.7711
+  }
+}
