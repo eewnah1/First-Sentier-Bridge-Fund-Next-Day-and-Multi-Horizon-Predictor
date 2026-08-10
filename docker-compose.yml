@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "8008:8000"
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=sqlite:///./data/first_sentier_bridge_predictor.db
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - PYTHONPATH=/app/src
+    volumes:
+      - ./data:/app/data

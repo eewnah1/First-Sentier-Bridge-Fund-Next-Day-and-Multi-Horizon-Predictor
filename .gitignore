@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual envs
+.venv/
+venv/
+
+# Data and secrets
+.env
+data/
+*.db
+*.sqlite
+*.parquet
+*.pkl
+*.json
+notebooks/*.png
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>First Sentier Bridge Fund Fund Predictor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .bucket-bar { height: 1.5rem; border-radius: 0.375rem; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-200 min-h-screen">
+  <div class="max-w-6xl mx-auto p-4 md:p-6">
+    <div class="flex justify-between items-start mb-6">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-50">First Sentier Bridge Fund Fund</h1>
+        <p class="text-slate-400">Multi-horizon direction predictor (SGD) — Asia ex-Japan Growth + Singapore Bonds</p>
+      </div>
+      <div class="text-right text-sm text-slate-400">
+        <div>Now SGT: <span id="now-sgt" class="text-slate-200">--</span></div>
+        <div>Data as of: <span id="data-as-of" class="text-slate-200">--</span></div>
+      </div>
+    </div>
+
+    <div id="error-banner" class="hidden mb-4 p-4 rounded bg-red-900/40 border border-red-700 text-red-100"></div>
+    <div id="degraded-banner" class="hidden mb-4 p-4 rounded bg-amber-900/40 border border-amber-700 text-amber-100"></div>
+
+    <div id="loading" class="mb-4">Loading prediction...</div>
+
+    <div class="mb-4">
+      <button id="run-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded" onclick="runPrediction()">Run prediction now</button>
+    </div>
+
+    <div id="content" class="hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-slate-800 rounded-lg p-4 border border-slate-700">
+          <div class="text-sm text-slate-400">Primary Rule Score</div>
+          <div id="primary-score" class="text-3xl font-bold text-slate-50">--</div>
+          <div id="primary-bucket" class="text-sm mt-1">--</div>
+        </div>
+        <div class="bg-slate-800 rounded-lg p-4 border border-slate-700">
+          <div class="text-sm text-slate-400">ML Status</div>
+          <div id="ml-status" class="text-3xl font-bold text-slate-50">--</div>
+          <div id="ml-reason" class="text-xs mt-1 text-slate-400">--</div>
+        </div>
+        <div class="bg-slate-800 rounded-lg p-4 border border-slate-700">
+          <div class="text-sm text-slate-400">Holding Context</div>
+          <div id="holding-summary" class="text-sm mt-1">--</div>
+        </div>
+      </div>
+
+      <div class="bg-slate-800 rounded-lg p-4 border border-slate-700">
+        <h2 class="text-xl font-semibold mb-4 text-slate-50">Multi-Horizon Outlook</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-slate-400 border-b border-slate-700">
+                <th class="py-2">Horizon</th>
+                <th class="py-2">Hybrid Bucket</th>
+                <th class="py-2">Confidence</th>
+                <th class="py-2">Overall</th>
+                <th class="py-2 w-64">Probabilities</th>
+                <th class="py-2">Expected</th>
+                <th class="py-2">80% CI</th>
+                <th class="py-2">Primary</th>
+              </tr>
+            </thead>
+            <tbody id="horizon-table" class="divide-y divide-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-slate-800 rounded-lg p-4 border border-slate-700">
+        <h2 class="text-xl font-semibold mb-4 text-slate-50">Factor Contributions</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-slate-400 border-b border-slate-700">
+                <th class="py-2">Factor</th>
+                <th class="py-2">Group</th>
+                <th class="py-2">Raw Value</th>
+                <th class="py-2">Weight</th>
+                <th class="py-2">Score</th>
+                <th class="py-2">Direction</th>
+                <th class="py-2">Note</th>
+              </tr>
+            </thead>
+            <tbody id="factor-table" class="divide-y divide-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-slate-800 rounded-lg p-4 border border-slate-700">
+        <h2 class="text-xl font-semibold mb-4 text-slate-50">Data Source Health</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-slate-400 border-b border-slate-700">
+                <th class="py-2">Source</th>
+                <th class="py-2">Status</th>
+                <th class="py-2">Last Success</th>
+                <th class="py-2">Value / Error</th>
+              </tr>
+            </thead>
+            <tbody id="source-table" class="divide-y divide-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-slate-800 rounded-lg p-4 border border-slate-700">
+        <h2 class="text-xl font-semibold mb-2 text-slate-50">VIX Regime Summary</h2>
+        <div id="vix-summary" class="text-sm text-slate-300">--</div>
+      </div>
+
+      <div class="bg-slate-800 rounded-lg p-4 border border-slate-700">
+        <h2 class="text-xl font-semibold mb-2 text-slate-50">Geopolitical Risk Summary</h2>
+        <div id="geopol-summary" class="text-sm text-slate-300">--</div>
+      </div>
+
+      <div class="bg-slate-800 rounded-lg p-4 border border-slate-700">
+        <h2 class="text-xl font-semibold mb-2 text-slate-50">Key News Headlines</h2>
+        <ul id="headlines" class="list-disc list-inside text-sm"></ul>
+      </div>
+
+      <div class="bg-slate-800 rounded-lg p-4 border border-slate-700">
+        <h2 class="text-xl font-semibold mb-2 text-slate-50">Active Vetoes / Caveats</h2>
+        <ul id="veto-list" class="list-disc list-inside text-sm"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COLORS = {
+      'Major Up': 'bg-emerald-500',
+      'Mildly Up': 'bg-emerald-300',
+      'Mildly Down': 'bg-rose-300',
+      'Major Down': 'bg-rose-500',
+      'Neutral': 'bg-slate-400'
+    };
+
+    function fmtScore(v) { return v === undefined || v === null ? '--' : Number(v).toFixed(2); }
+    function fmtPct(v) { return v === undefined || v === null ? '--' : (v > 0 ? '+' : '') + v.toFixed(3) + '%'; }
+
+    function apiAuthHeaders() {
+      const loc = new URL(window.location.href);
+      const headers = { 'Content-Type': 'application/json' };
+      if (loc.username) {
+        const token = btoa(unescape(encodeURIComponent(loc.username + ':' + loc.password)));
+        headers['Authorization'] = 'Basic ' + token;
+      }
+      return { origin: loc.origin, headers };
+    }
+
+    async function runPrediction() {
+      const btn = document.getElementById('run-btn');
+      btn.disabled = true;
+      btn.textContent = 'Fetching live data…';
+      document.getElementById('loading').classList.remove('hidden');
+      document.getElementById('error-banner').classList.add('hidden');
+      try {
+        const { origin, headers } = apiAuthHeaders();
+        const resp = await fetch(origin + '/api/v1/predict', { method: 'POST', headers, body: JSON.stringify({}) });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || 'Prediction failed');
+        render(data);
+      } catch (err) {
+        document.getElementById('error-banner').textContent = 'Error: ' + err.message;
+        document.getElementById('error-banner').classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Run prediction now';
+      }
+    }
+
+    async function load() { await runPrediction(); setInterval(runPrediction, 120000); }
+
+    function render(data) {
+      document.getElementById('loading').classList.add('hidden');
+      document.getElementById('content').classList.remove('hidden');
+
+      document.getElementById('now-sgt').textContent = new Date().toLocaleString('en-SG', { timeZone: 'Asia/Singapore' });
+      document.getElementById('data-as-of').textContent = data.data_as_of || '--';
+
+      if (data.degraded) {
+        const banner = document.getElementById('degraded-banner');
+        banner.textContent = 'Warning: some data sources are degraded: ' + (data.degraded_sources || []).join(', ');
+        banner.classList.remove('hidden');
+      }
+
+      document.getElementById('primary-score').textContent = fmtScore(data.primary_rule_score);
+      document.getElementById('primary-bucket').textContent = (data.horizon_predictions && data.horizon_predictions[0] ? data.horizon_predictions[0].primary_bucket : '');
+
+      document.getElementById('ml-status').textContent = data.ml_available ? 'Available' : 'Fallback';
+      document.getElementById('ml-reason').textContent = data.ml_fallback_reason || '';
+
+      renderHolding(data.holding_context);
+      renderHorizons(data.horizon_predictions || []);
+      renderVixSummary(data.vix_regime_summary || {});
+      renderGeopolSummary(data.geopolitical_risk_summary || {});
+      renderHeadlines(data.key_headlines || []);
+      renderFactors(data.factor_contributions || []);
+      renderSources(data.source_status || []);
+      renderVetoes(data.hard_vetoes || [], data.errors || []);
+    }
+
+    function renderHolding(hc) {
+      const el = document.getElementById('holding-summary');
+      if (!hc || !hc.available) {
+        el.textContent = 'No holding context configured.';
+        return;
+      }
+      const ctx = hc.holding_context || hc;
+      const parts = [];
+      if (ctx.current_nav) parts.push('NAV ' + Number(ctx.current_nav).toFixed(4));
+      if (ctx.unrealised_pl_pct !== undefined && ctx.unrealised_pl_pct !== null) parts.push('P&L ' + (ctx.unrealised_pl_pct > 0 ? '+' : '') + ctx.unrealised_pl_pct.toFixed(2) + '%');
+      if (ctx.distance_to_breakeven_pct !== undefined && ctx.distance_to_breakeven_pct !== null) parts.push('Breakeven ' + ctx.distance_to_breakeven_pct.toFixed(2) + '% away');
+      el.textContent = parts.join(' | ') || 'No holding context configured.';
+    }
+
+    function renderHorizons(rows) {
+      const tbody = document.getElementById('horizon-table');
+      tbody.innerHTML = '';
+      rows.forEach(r => {
+        const p = r.ml_probabilities || {};
+        const sum = (p.major_up||0) + (p.mildly_up||0) + (p.mildly_down||0) + (p.major_down||0);
+        const denom = sum || 1;
+        const bars = [
+          {k:'Major Up', v:p.major_up||0, c:'bg-emerald-600'},
+          {k:'Mildly Up', v:p.mildly_up||0, c:'bg-emerald-400'},
+          {k:'Mildly Down', v:p.mildly_down||0, c:'bg-rose-400'},
+          {k:'Major Down', v:p.major_down||0, c:'bg-rose-600'}
+        ];
+        const probHtml = '<div class="w-full h-4 flex rounded overflow-hidden">' + bars.map(b => `<div class="${b.c}" style="width:${(b.v/denom*100).toFixed(1)}%" title="${b.k}: ${(b.v/denom*100).toFixed(1)}%"></div>`).join('') + '</div>';
+        const lower = r.confidence_interval_lower_pct;
+        const upper = r.confidence_interval_upper_pct;
+        const ciText = (lower !== undefined && lower !== null && upper !== undefined && upper !== null) ? `[${fmtPct(lower)}, ${fmtPct(upper)}]` : '--';
+        const overall = r.overall_confidence !== undefined && r.overall_confidence !== null ? r.overall_confidence.toFixed(1) + '%' : '--';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2 font-medium">${r.horizon_name}</td>
+          <td class="py-2 font-bold ${r.hybrid_bucket && r.hybrid_bucket.includes('Up') ? 'text-emerald-400' : (r.hybrid_bucket && r.hybrid_bucket.includes('Down') ? 'text-rose-400' : 'text-slate-300')}">${r.hybrid_bucket}</td>
+          <td class="py-2">${(r.confidence * 100).toFixed(1)}%</td>
+          <td class="py-2">${overall}</td>
+          <td class="py-2">${probHtml}<div class="text-xs text-slate-400 mt-1">MU ${((p.major_up||0)/denom*100).toFixed(1)}% | mU ${((p.mildly_up||0)/denom*100).toFixed(1)}% | mD ${((p.mildly_down||0)/denom*100).toFixed(1)}% | MD ${((p.major_down||0)/denom*100).toFixed(1)}%</div></td>
+          <td class="py-2">${fmtPct(r.expected_return_pct)}</td>
+          <td class="py-2 text-xs">${ciText}</td>
+          <td class="py-2 text-slate-400">${r.primary_bucket}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderFactors(factors) {
+      const tbody = document.getElementById('factor-table');
+      tbody.innerHTML = '';
+      factors.forEach(f => {
+        const tr = document.createElement('tr');
+        const dirColor = f.direction === 'bullish' ? 'text-emerald-400' : (f.direction === 'bearish' ? 'text-rose-400' : 'text-slate-300');
+        tr.innerHTML = `
+          <td class="py-2">${f.name}</td>
+          <td class="py-2 text-slate-400">${f.group}</td>
+          <td class="py-2">${f.raw_value !== undefined && f.raw_value !== null ? f.raw_value.toFixed(3) + (f.raw_unit ? ' ' + f.raw_unit : '') : '--'}</td>
+          <td class="py-2">${f.weight}</td>
+          <td class="py-2 font-bold">${f.score.toFixed(2)}</td>
+          <td class="py-2 ${dirColor}">${f.direction}</td>
+          <td class="py-2 text-slate-400 max-w-md">${f.note}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderSources(sources) {
+      const tbody = document.getElementById('source-table');
+      tbody.innerHTML = '';
+      sources.forEach(s => {
+        const statusColor = s.status === 'ok' ? 'text-emerald-400' : (s.status === 'stale' ? 'text-amber-400' : 'text-rose-400');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2">${s.name}</td>
+          <td class="py-2 ${statusColor}">${s.status}</td>
+          <td class="py-2 text-slate-400">${s.last_success_at || '--'}</td>
+          <td class="py-2 text-slate-400 break-all">${s.error || s.value || '--'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderVixSummary(s) {
+      const el = document.getElementById('vix-summary');
+      const parts = [];
+      if (s.vix_level !== undefined) parts.push(`VIX ${s.vix_level.toFixed(2)}`);
+      if (s.vix3m !== undefined) parts.push(`VIX3M ${s.vix3m.toFixed(2)}`);
+      if (s.vvix !== undefined) parts.push(`VVIX ${s.vvix.toFixed(2)}`);
+      if (s.regime) parts.push(`regime: ${s.regime}`);
+      if (s.term_slope !== undefined) parts.push(`slope ${s.term_slope.toFixed(2)}`);
+      if (s.backwardation_rising_vvix !== undefined) parts.push(`backwardation+VVIX ${s.backwardation_rising_vvix}`);
+      el.textContent = parts.join(' | ') || 'No VIX term data.';
+    }
+
+    function renderGeopolSummary(s) {
+      const el = document.getElementById('geopol-summary');
+      if (!s || s.score === undefined) { el.textContent = 'No geopolitical data.'; return; }
+      el.innerHTML = `<span class="font-semibold">${s.level || 'Low'}</span> (score ${s.score !== undefined ? s.score.toFixed(2) : '--'})<br/>`
+        + `US-China ${(s.us_china_tech_tension || 0).toFixed(2)}, Taiwan ${(s.taiwan_strait_risk || 0).toFixed(2)}, Korea ${(s.korea_risk || 0).toFixed(2)}, Supply chain ${(s.supply_chain_disruption || 0).toFixed(2)}`;
+    }
+
+    function renderHeadlines(headlines) {
+      const ul = document.getElementById('headlines');
+      ul.innerHTML = '';
+      if (!headlines || !headlines.length) {
+        const li = document.createElement('li'); li.textContent = 'No news headlines available.'; ul.appendChild(li); return;
+      }
+      headlines.slice(0, 8).forEach(h => {
+        const li = document.createElement('li');
+        li.textContent = h;
+        ul.appendChild(li);
+      });
+    }
+
+    function renderVetoes(vetoes, errors) {
+      const ul = document.getElementById('veto-list');
+      ul.innerHTML = '';
+      [...vetoes, ...errors].forEach(v => {
+        const li = document.createElement('li');
+        li.textContent = v;
+        ul.appendChild(li);
+      });
+      if (!vetoes.length && !errors.length) {
+        const li = document.createElement('li');
+        li.textContent = 'No active hard vetoes.';
+        ul.appendChild(li);
+      }
+    }
+
+    load();
+  </script>
+</body>
+</html>
